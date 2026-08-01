@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import { Lightbulb, ArrowRight } from "lucide-react";
+import { analyzeIdea } from "@/lib/api/idea.api";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export default function NewIdeaPage() {
+  const [errors, setErrors] = useState({});
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     pitch: "",
@@ -20,6 +26,44 @@ export default function NewIdeaPage() {
     additionalContext: "",
   });
 
+  const validateForm = () => {
+    const errors = {};
+
+    if (formData.title.trim().length < 5) {
+      errors.title = "Title must be at least 5 characters.";
+    } else if (formData.title.trim().length > 100) {
+      errors.title = "Title cannot exceed 100 characters.";
+    }
+
+    if (formData.pitch.trim().length < 15) {
+      errors.pitch = "Pitch must be at least 15 characters.";
+    } else if (formData.pitch.trim().length > 200) {
+      errors.pitch = "Pitch cannot exceed 200 characters.";
+    }
+
+    if (formData.problem.trim().length < 20) {
+      errors.problem = "Problem must be at least 20 characters.";
+    } else if (formData.problem.trim().length > 1000) {
+      errors.problem = "Problem cannot exceed 1000 characters.";
+    }
+
+    if (formData.solution.trim().length < 20) {
+      errors.solution = "Solution must be at least 20 characters.";
+    } else if (formData.solution.trim().length > 1000) {
+      errors.solution = "Solution cannot exceed 1000 characters.";
+    }
+
+    if (formData.targetAudience.trim().length < 5) {
+      errors.targetAudience = "Target audience must be at least 5 characters.";
+    } else if (formData.targetAudience.trim().length > 500) {
+      errors.targetAudience = "Target audience cannot exceed 500 characters.";
+    }
+
+    setErrors(errors);
+
+    return Object.keys(errors).length === 0;
+  };
+
   const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
@@ -29,19 +73,43 @@ export default function NewIdeaPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
-    // TODO: await createIdea(formData)
+
+    if (!validateForm()) return;
+
+    setLoading(true);
+
+    try {
+      const res = await analyzeIdea(formData);
+
+      toast.success(res.message);
+
+      router.push(`/dashboard/ideas/${res.data.id}`);
+    } catch (error) {
+      if (error.errors) {
+        const backendErrors = {};
+
+        error.errors.forEach((err) => {
+          backendErrors[err.path[0]] = err.message;
+        });
+
+        setErrors(backendErrors);
+      } else {
+        toast.error(error.message || "Analysis failed");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // Consistent styling constants
-  const labelClass = "mb-2 block text-sm font-medium text-gray-700";
+  // Consistent styling constants with dark mode variants
+  const labelClass = "mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300";
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-200 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10";
+    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-200 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-blue-500 dark:focus:bg-gray-900 dark:focus:ring-blue-500/20";
   const textareaClass = `${inputClass} resize-y`;
   const selectClass = `${inputClass} cursor-pointer`;
 
   return (
-    <main className="min-h-screen bg-gray-50/50 py-10 sm:py-16">
+    <main className="min-h-screen bg-gray-50/50 py-10 sm:py-16 dark:bg-gray-950">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         {/* Header */}
         <div className="mb-10">
@@ -49,11 +117,11 @@ export default function NewIdeaPage() {
             <Lightbulb className="text-white" size={28} />
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl">
             Submit Your Startup Idea
           </h1>
 
-          <p className="mt-3 max-w-2xl text-base text-gray-600">
+          <p className="mt-3 max-w-2xl text-base text-gray-600 dark:text-gray-400">
             Tell us about your startup. In the next phase, AI will analyze
             market opportunity, competition, risks, strengths, and provide
             actionable recommendations.
@@ -62,11 +130,11 @@ export default function NewIdeaPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
+          className="space-y-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10 dark:border-gray-800 dark:bg-gray-900"
         >
           {/* ================= Core Concept ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Core Concept
             </h2>
 
@@ -81,9 +149,15 @@ export default function NewIdeaPage() {
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="AI Resume Builder"
-                  className={inputClass}
+                  className={`${inputClass} ${
+                    errors.title ? "border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:focus:ring-red-500/20" : ""
+                  }`}
                   required
                 />
+
+                {errors.title && (
+                  <p className="mt-1 text-sm text-red-500 dark:text-red-400">{errors.title}</p>
+                )}
               </div>
 
               <div>
@@ -96,9 +170,15 @@ export default function NewIdeaPage() {
                   value={formData.pitch}
                   onChange={handleChange}
                   placeholder="Generate tailored resumes using AI."
-                  className={inputClass}
+                  className={`${inputClass} ${
+                    errors.pitch ? "border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:focus:ring-red-500/20" : ""
+                  }`}
                   required
                 />
+
+                {errors.pitch && (
+                  <p className="mt-1 text-sm text-red-500 dark:text-red-400">{errors.pitch}</p>
+                )}
               </div>
 
               <div>
@@ -112,9 +192,15 @@ export default function NewIdeaPage() {
                   value={formData.problem}
                   onChange={handleChange}
                   placeholder="Describe the pain point..."
-                  className={textareaClass}
+                  className={`${textareaClass} ${
+                    errors.problem ? "border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:focus:ring-red-500/20" : ""
+                  }`}
                   required
                 />
+
+                {errors.problem && (
+                  <p className="mt-1 text-sm text-red-500 dark:text-red-400">{errors.problem}</p>
+                )}
               </div>
 
               <div>
@@ -128,16 +214,24 @@ export default function NewIdeaPage() {
                   value={formData.solution}
                   onChange={handleChange}
                   placeholder="Describe your solution..."
-                  className={textareaClass}
+                  className={`${textareaClass} ${
+                    errors.solution
+                      ? "border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:focus:ring-red-500/20"
+                      : ""
+                  }`}
                   required
                 />
+
+                {errors.solution && (
+                  <p className="mt-1 text-sm text-red-500 dark:text-red-400">{errors.solution}</p>
+                )}
               </div>
             </div>
           </section>
 
           {/* ================= Target Market ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Target Market
             </h2>
 
@@ -153,9 +247,19 @@ export default function NewIdeaPage() {
                   value={formData.targetAudience}
                   onChange={handleChange}
                   placeholder="College students, recruiters, startups..."
-                  className={textareaClass}
+                  className={`${textareaClass} ${
+                    errors.targetAudience
+                      ? "border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:focus:ring-red-500/20"
+                      : ""
+                  }`}
                   required
                 />
+
+                {errors.targetAudience && (
+                  <p className="mt-1 text-sm text-red-500 dark:text-red-400">
+                    {errors.targetAudience}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -209,7 +313,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Current Status ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Current Status
             </h2>
 
@@ -240,9 +344,9 @@ export default function NewIdeaPage() {
 
           {/* ================= Business (Optional) ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Business
-              <span className="ml-2 text-sm font-normal text-gray-400">
+              <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
               </span>
             </h2>
@@ -293,9 +397,9 @@ export default function NewIdeaPage() {
 
           {/* ================= Competition ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Competition
-              <span className="ml-2 text-sm font-normal text-gray-400">
+              <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
               </span>
             </h2>
@@ -318,9 +422,9 @@ export default function NewIdeaPage() {
 
           {/* ================= Validation ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Validation
-              <span className="ml-2 text-sm font-normal text-gray-400">
+              <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
               </span>
             </h2>
@@ -343,9 +447,9 @@ export default function NewIdeaPage() {
 
           {/* ================= Additional Context ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900">
+            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
               Additional Context
-              <span className="ml-2 text-sm font-normal text-gray-400">
+              <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
               </span>
             </h2>
@@ -367,18 +471,18 @@ export default function NewIdeaPage() {
           </section>
 
           {/* ================= Submit ================= */}
-          <div className="border-t border-gray-200 pt-8">
+          <div className="border-t border-gray-200 pt-8 dark:border-gray-800">
             <button
+              disabled={loading}
               type="submit"
-              className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-200 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-200 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98] dark:bg-blue-500 dark:hover:bg-blue-600 dark:shadow-blue-500/20 dark:hover:shadow-blue-500/30"
             >
-              Save Idea
+              {loading ? "Analyzing..." : "Analyze Idea"}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
 
-            <p className="mt-4 text-sm text-gray-500">
-              Your idea will be saved privately. AI validation will be available
-              in the next phase.
+            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+              Your idea will be saved privately. Your idea will be analyzed by AI and a detailed validation report will be generated.
             </p>
           </div>
         </form>
