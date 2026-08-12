@@ -36,7 +36,7 @@ export default function IdeaDetails() {
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
+      <div className="flex h-screen items-center justify-center bg-background">
         <p className="text-lg text-gray-500 dark:text-gray-400">Loading AI report...</p>
       </div>
     );
@@ -44,7 +44,7 @@ export default function IdeaDetails() {
 
   if (!idea) {
     return (
-      <div className="flex h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
+      <div className="flex h-screen items-center justify-center bg-background">
         <p className="text-lg text-gray-500 dark:text-gray-400">Idea not found.</p>
       </div>
     );
@@ -53,7 +53,7 @@ export default function IdeaDetails() {
   const analysis = idea.analysis;
 
   const Card = ({ icon, title, children }) => (
-    <div className="rounded-2xl border bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <div className="rounded-2xl border-border bg-card p-6 shadow-lg shadow-foreground/5">
       <div className="mb-4 flex items-center gap-2">
         {icon}
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
@@ -71,7 +71,7 @@ export default function IdeaDetails() {
       <div className="mx-auto max-w-6xl space-y-8 px-4">
 
         {/* Header */}
-        <div className="rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white shadow-xl dark:shadow-black/20">
+        <div className="rounded-3xl bg-primary p-8 text-white shadow-xl dark:shadow-black/20">
           <h1 className="text-4xl font-bold">{idea.title}</h1>
 
           <p className="mt-3 text-lg text-blue-100">
@@ -94,20 +94,20 @@ export default function IdeaDetails() {
         </div>
 
         {/* Confidence */}
-        <div className="rounded-2xl border bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border-border bg-card p-6 shadow-lg shadow-foreground/5">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
               AI Confidence
             </h2>
 
-            <span className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+            <span className="text-3xl font-bold text-primary">
               {Math.round(analysis.confidence * 100)}%
             </span>
           </div>
 
-          <div className="mt-4 h-3 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+          <div className="mt-4 h-3 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-500 dark:bg-blue-500"
+              className="h-full rounded-full bg-primary transition-all duration-500"
               style={{
                 width: `${analysis.confidence * 100}%`,
               }}

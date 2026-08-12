@@ -74,11 +74,11 @@ export default function LoginPage() {
               </svg>
             </div>
 
-            <h1 className="text-[28px] font-semibold tracking-tight text-gray-900">
+            <h1 className="text-[28px] font-semibold tracking-tight text-foreground">
               Welcome back
             </h1>
 
-            <p className="mt-2 text-[15px] text-gray-500">
+            <p className="mt-2 text-[15px] text-muted-foreground">
               Sign in to your account to continue
             </p>
           </div>
@@ -142,7 +142,7 @@ export default function LoginPage() {
                     onChange={handleChange}
                     placeholder="you@company.com"
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-foreground outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
                   />
                 </div>
               </div>
@@ -156,7 +156,7 @@ export default function LoginPage() {
 
                   <Link
                     href="/forgot-password"
-                    className="text-[13px] font-medium text-blue-600 transition-colors hover:text-blue-700"
+                    className="text-[13px] font-medium text-primary transition-colors hover:text-blue-700"
                   >
                     Forgot password?
                   </Link>
@@ -174,7 +174,7 @@ export default function LoginPage() {
                     onChange={handleChange}
                     placeholder="Enter your password"
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-foreground outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
                   />
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {loading ? (
                   <>
@@ -228,11 +228,11 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <p className="mt-8 text-center text-[14px] text-gray-500">
+          <p className="mt-8 text-center text-[14px] text-muted-foreground">
             Don't have an account?{" "}
             <Link
               href="/register"
-              className="font-semibold text-blue-600 transition-colors hover:text-blue-700"
+              className="font-semibold text-primary transition-colors hover:text-blue-700"
             >
               Create an account
             </Link>

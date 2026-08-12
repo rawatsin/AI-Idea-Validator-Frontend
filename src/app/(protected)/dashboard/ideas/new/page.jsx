@@ -102,22 +102,22 @@ export default function NewIdeaPage() {
   };
 
   // Consistent styling constants with dark mode variants
-  const labelClass = "mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300";
+  const labelClass = "mb-2 block text-sm font-medium text-foreground dark:text-gray-300";
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-200 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-blue-500 dark:focus:bg-gray-900 dark:focus:ring-blue-500/20";
+    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-foreground placeholder:text-gray-400 outline-none transition-all duration-200 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-blue-500 dark:focus:bg-gray-900 dark:focus:ring-blue-500/20";
   const textareaClass = `${inputClass} resize-y`;
   const selectClass = `${inputClass} cursor-pointer`;
 
   return (
-    <main className="min-h-screen bg-gray-50/50 py-10 sm:py-16 dark:bg-gray-950">
+    <main className="min-h-screen bg-background py-10 sm:py-16 dark:bg-gray-950">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         {/* Header */}
         <div className="mb-10">
-          <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/20">
+          <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/70 shadow-lg shadow-blue-500/20">
             <Lightbulb className="text-white" size={28} />
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-gray-100 sm:text-4xl">
             Submit Your Startup Idea
           </h1>
 
@@ -130,11 +130,11 @@ export default function NewIdeaPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10 dark:border-gray-800 dark:bg-gray-900"
+          className="space-y-10 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10 dark:border-gray-800 dark:bg-gray-900"
         >
           {/* ================= Core Concept ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Core Concept
             </h2>
 
@@ -231,7 +231,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Target Market ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Target Market
             </h2>
 
@@ -313,7 +313,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Current Status ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Current Status
             </h2>
 
@@ -344,7 +344,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Business (Optional) ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Business
               <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
@@ -397,7 +397,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Competition ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Competition
               <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
@@ -422,7 +422,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Validation ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Validation
               <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
@@ -447,7 +447,7 @@ export default function NewIdeaPage() {
 
           {/* ================= Additional Context ================= */}
           <section>
-            <h2 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-6 text-xl font-semibold text-foreground dark:text-gray-100">
               Additional Context
               <span className="ml-2 text-sm font-normal text-gray-400 dark:text-gray-500">
                 (Optional)
@@ -475,7 +475,7 @@ export default function NewIdeaPage() {
             <button
               disabled={loading}
               type="submit"
-              className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-200 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98] dark:bg-blue-500 dark:hover:bg-blue-600 dark:shadow-blue-500/20 dark:hover:shadow-blue-500/30"
+              className="group inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-200 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98] dark:bg-blue-500 dark:hover:bg-primary dark:shadow-blue-500/20 dark:hover:shadow-blue-500/30"
             >
               {loading ? "Analyzing..." : "Analyze Idea"}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
