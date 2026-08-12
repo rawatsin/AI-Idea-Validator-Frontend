@@ -45,9 +45,9 @@ export default function page() {
   };
 
   return (
-    <main className="relative min-h-screen bg-white">
+    <main className="relative min-h-screen bg-background">
       {/* Subtle background gradient */}
-      <div className="absolute inset-0 bg-linear-to-br from-blue-50/60 via-white to-indigo-50/40" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_10%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_35%)]" />
 
       {/* Decorative grid pattern */}
       <div
@@ -75,20 +75,20 @@ export default function page() {
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
               </svg>
             </div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-gray-900">
+            <h1 className="text-[28px] font-semibold tracking-tight text-foreground">
               Create your account
             </h1>
-            <p className="mt-2 text-[15px] text-gray-500">
+            <p className="mt-2 text-[15px] text-muted-foreground">
               Start validating your startup ideas today
             </p>
           </div>
 
           {/* Card */}
-          <div className="rounded-2xl border border-gray-200/80 bg-white p-8 shadow-xl shadow-gray-200/40">
+          <div className="rounded-3xl border border-border bg-card p-8 shadow-2xl shadow-foreground/10">
             {/* OAuth Button */}
             <button
               type="button"
-              className="group flex w-full items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-[15px] font-medium text-gray-700 transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-sm"
+              className="group flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-muted px-4 py-3 text-[15px] font-medium text-foreground transition-all hover:border-primary/60 hover:bg-background hover:shadow-sm"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path
@@ -114,10 +114,10 @@ export default function page() {
             {/* Divider */}
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200" />
+                <div className="w-full border-t border-border" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-3 font-medium tracking-wider text-gray-400">
+                <span className="bg-card px-3 font-medium tracking-wider text-muted-foreground">
                   Or continue with email
                 </span>
               </div>
@@ -126,12 +126,12 @@ export default function page() {
             <form onSubmit={handleSignup} className="space-y-5">
               {/* Full Name */}
               <div>
-                <label className="mb-2 block text-[13px] font-medium text-gray-700">
+                <label className="mb-2 block text-[13px] font-medium text-foreground">
                   Full name
                 </label>
                 <div className="group relative">
                   <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                    <User className="h-4.5 w-4.5 text-gray-400 transition-colors group-focus-within:text-blue-500" />
+                    <User className="h-4.5 w-4.5 text-muted-foreground transition-colors group-focus-within:text-primary" />
                   </div>
                   <input
                     type="text"
@@ -140,19 +140,19 @@ export default function page() {
                     value={formData.username}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                    className="w-full rounded-xl border border-border bg-muted py-3 pl-11 pr-4 text-[15px] text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/20"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="mb-2 block text-[13px] font-medium text-gray-700">
+                <label className="mb-2 block text-[13px] font-medium text-foreground">
                   Email address
                 </label>
                 <div className="group relative">
                   <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                    <Mail className="h-4.5 w-4.5 text-gray-400 transition-colors group-focus-within:text-blue-500" />
+                    <Mail className="h-4.5 w-4.5 text-muted-foreground transition-colors group-focus-within:text-primary" />
                   </div>
                   <input
                     type="email"
@@ -161,19 +161,19 @@ export default function page() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                    className="w-full rounded-xl border border-border bg-muted py-3 pl-11 pr-4 text-[15px] text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/20"
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="mb-2 block text-[13px] font-medium text-gray-700">
+                <label className="mb-2 block text-[13px] font-medium text-foreground">
                   Password
                 </label>
                 <div className="group relative">
                   <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                    <Lock className="h-4.5 w-4.5 text-gray-400 transition-colors group-focus-within:text-blue-500" />
+                    <Lock className="h-4.5 w-4.5 text-muted-foreground transition-colors group-focus-within:text-primary" />
                   </div>
                   <input
                     type="password"
@@ -182,12 +182,12 @@ export default function page() {
                     value={formData.password}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-3 pl-11 pr-4 text-[15px] text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                    className="w-full rounded-xl border border-border bg-muted py-3 pl-11 pr-4 text-[15px] text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/20"
                   />
                 </div>
               </div>
               {error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <div className="rounded-lg border border-red-400/50 bg-red-950/40 px-4 py-3 text-sm text-red-200">
                   {error}
                 </div>
               )}
@@ -196,7 +196,7 @@ export default function page() {
               <button
                 type="submit"
                 disabled={loading}
-                className="cursor-pointer group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-600/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                className="cursor-pointer group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-[15px] font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {loading ? (
                   <>
@@ -234,18 +234,18 @@ export default function page() {
           </div>
 
           {/* Footer */}
-          <p className="mt-8 text-center text-[14px] text-gray-500">
+          <p className="mt-8 text-center text-[14px] text-muted-foreground">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 transition-colors hover:text-blue-700"
+              className="font-semibold text-primary transition-colors hover:text-primary/80"
             >
               Sign in
             </Link>
           </p>
 
           {/* Trust badges */}
-          <div className="mt-8 flex items-center justify-center gap-6 text-[12px] text-gray-400">
+          <div className="mt-8 flex items-center justify-center gap-6 text-[12px] text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <svg
                 className="h-3.5 w-3.5"
