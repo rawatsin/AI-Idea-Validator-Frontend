@@ -45,9 +45,9 @@ export default function page() {
   };
 
   return (
-    <main className="relative min-h-screen bg-white">
+    <main className="relative min-h-screen bg-background">
       {/* Subtle background gradient */}
-      <div className="absolute inset-0 bg-linear-to-br from-blue-50/60 via-white to-indigo-50/40" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_10%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_35%)]" />
 
       {/* Decorative grid pattern */}
       <div
@@ -84,7 +84,7 @@ export default function page() {
           </div>
 
           {/* Card */}
-          <div className="rounded-2xl border border-gray-200/80 bg-white p-8 shadow-xl shadow-gray-200/40">
+          <div className="rounded-3xl border border-border bg-card p-8 shadow-2xl shadow-foreground/10">
             {/* OAuth Button */}
             <button
               type="button"
