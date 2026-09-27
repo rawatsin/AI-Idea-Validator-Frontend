@@ -8,7 +8,7 @@ import Pricing from "@/components/landing/Pricing";
 export default function Home() {
   return (
     <div>
-      <HeroSection></HeroSection>
+      <HeroSection/>
       <Features/>
       <Pricing/>
       <HowItWorks/>

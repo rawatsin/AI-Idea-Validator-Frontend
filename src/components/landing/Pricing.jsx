@@ -82,11 +82,10 @@ export default function Pricing() {
             return (
               <div
                 key={plan.name}
-                className={`relative flex flex-col rounded-3xl p-6 transition-transform hover:-translate-y-1 sm:p-7 ${
-                  isHighlighted
+                className={`relative flex flex-col rounded-3xl p-6 transition-transform hover:-translate-y-1 sm:p-7 ${isHighlighted
                     ? "border border-primary bg-primary text-primary-foreground shadow-2xl shadow-primary/25 lg:scale-[1.03]"
                     : "border border-border bg-card shadow-lg shadow-foreground/5"
-                }`}
+                  }`}
               >
                 {isHighlighted && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
@@ -99,11 +98,10 @@ export default function Pricing() {
 
                 <div className="flex items-center gap-3">
                   <span
-                    className={`flex size-10 items-center justify-center rounded-xl ${
-                      isHighlighted
+                    className={`flex size-10 items-center justify-center rounded-xl ${isHighlighted
                         ? "bg-primary-foreground/15 text-primary-foreground"
                         : "bg-muted text-primary"
-                    }`}
+                      }`}
                   >
                     <Icon className="size-5" />
                   </span>
@@ -118,35 +116,31 @@ export default function Pricing() {
                   <span className="text-sm opacity-70">/month</span>
                 </div>
                 <p
-                  className={`mt-2.5 text-sm leading-6 ${
-                    isHighlighted ? "text-primary-foreground/80" : "text-muted-foreground"
-                  }`}
+                  className={`mt-2.5 text-sm leading-6 ${isHighlighted ? "text-primary-foreground/80" : "text-muted-foreground"
+                    }`}
                 >
                   {plan.description}
                 </p>
 
                 <div
-                  className={`my-5 h-px w-full ${
-                    isHighlighted ? "bg-primary-foreground/15" : "bg-border"
-                  }`}
+                  className={`my-5 h-px w-full ${isHighlighted ? "bg-primary-foreground/15" : "bg-border"
+                    }`}
                 />
 
                 <ul className="flex-1 space-y-2.5">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
                       <span
-                        className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
-                          isHighlighted
+                        className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${isHighlighted
                             ? "bg-primary-foreground/15 text-primary-foreground"
                             : "bg-accent/20 text-accent-foreground"
-                        }`}
+                          }`}
                       >
                         <Check className="size-3.5" strokeWidth={3} />
                       </span>
                       <span
-                        className={`text-sm leading-6 ${
-                          isHighlighted ? "text-primary-foreground/90" : "text-foreground"
-                        }`}
+                        className={`text-sm leading-6 ${isHighlighted ? "text-primary-foreground/90" : "text-foreground"
+                          }`}
                       >
                         {feature}
                       </span>
@@ -156,11 +150,10 @@ export default function Pricing() {
 
                 <Link
                   href={plan.href}
-                  className={`mt-6 inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${
-                    isHighlighted
+                  className={`mt-6 inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${isHighlighted
                       ? "bg-background text-foreground shadow-lg"
                       : "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                  }`}
+                    }`}
                 >
                   {plan.cta}
                 </Link>
@@ -168,11 +161,12 @@ export default function Pricing() {
             );
           })}
         </div>
-
         <p className="mt-8 text-center text-sm text-muted-foreground">
           All plans include private idea storage. Questions?{" "}
           <Link
-            href="mailto:support@ideavalidator.in"
+            href="https://portfolio-rwt.vercel.app/#contact"
+            target="_blank"
+            rel="noopener"
             className="font-semibold text-foreground underline-offset-4 hover:underline"
           >
             Get in touch

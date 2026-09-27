@@ -7,6 +7,7 @@ export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [subscriptionInfo,setSubscriptionInfo]= useState(null);
   const [loading, setLoading] = useState(true);
 
   const refreshUser = async () => {
@@ -15,6 +16,7 @@ export function AuthProvider({ children }) {
     try {
       const data = await getCurrentUser();
       setUser(data.user);
+      setSubscriptionInfo(data.subscriptions);
     } catch (err) {
       setUser(null);
     } finally {
@@ -48,6 +50,7 @@ export function AuthProvider({ children }) {
         loading,
         isAuthenticated: !!user,
         login,
+        subscriptionInfo,
         logout,
         refreshUser,
       }}

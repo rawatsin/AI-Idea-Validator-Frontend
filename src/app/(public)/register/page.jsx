@@ -35,7 +35,7 @@ export default function page() {
       const data = await signup(formData);
       await refreshUser();
       toast.success(data.message || "Account created successfully!");
-      router.push("/dashboard");
+      router.push("/choosePlan");
     } catch (err) {
       toast.error(err.message || "Something went wrong");
       setError(err.message || "Registration failed");

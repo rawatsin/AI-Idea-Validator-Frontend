@@ -1,3 +1,4 @@
+'use client'
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -7,8 +8,10 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function HeroSection() {
+  const {user}=useAuth();
   return (
     <section className="relative overflow-hidden border-b border-border bg-background pt-36 pb-20 sm:pt-44 sm:pb-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_10%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_35%)]" />
@@ -30,7 +33,7 @@ export default function HeroSection() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/register"
+                href={user ? "/dashboard" : "/register"}
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-semibold text-primary-foreground shadow-xl shadow-primary/20 transition-transform hover:-translate-y-0.5"
               >
                 Validate an idea{" "}
